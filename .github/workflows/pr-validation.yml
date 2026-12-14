@@ -16,7 +16,7 @@ permissions: {}
 jobs:
   validate:
     # validate-pr installs the Ubuntu 24.04 shellcheck package.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -24,7 +24,7 @@ jobs:
 
       - name: Validate
         # yamllint disable-line rule:line-length
-        uses: projectbluefin/actions/bootc-build/validate-pr@6453818f6279a2f2c1282919aad0009a88c01819 # v1
+        uses: projectbluefin/actions/bootc-build/validate-pr@23cbbfe2854016228ed2e65731764ab8f3be228e # v1
         with:
           shellcheck-glob: "build/*.sh"
           dockerfile: "Containerfile"
