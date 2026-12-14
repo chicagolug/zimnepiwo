@@ -83,14 +83,16 @@ The SHA comment (`# v1`) is for human readability only — Renovate ignores it.
 
 ## Runner Compatibility
 
-`projectbluefin/actions/bootc-build/validate-pr` currently installs
-`shellcheck=0.9.0-1`, the Ubuntu 24.04 package. Keep `pr-validation.yml` on
-`ubuntu-24.04` rather than `ubuntu-latest`; when latest moved to 26.04, apt
-failed with `Version '0.9.0-1' for 'shellcheck' was not found`, blocking every
-PR before validation. Check the pinned factory action before moving this
-workflow to a newer Ubuntu release. The `matchFileNames`-scoped Ubuntu major-update
-rule in `.github/renovate.json` keeps Renovate from reopening that move as an
-automated PR; review the factory action before removing the rule and runner pin.
+Pins of `projectbluefin/actions/bootc-build/validate-pr` older than commit
+`4199208` (`projectbluefin/actions#745`) hardcoded `shellcheck=0.9.0-1` for
+Ubuntu 24.04 (`noble`), failing with `apt-get` exit code `100` on
+`ubuntu-26.04` (`Version '0.9.0-1' for 'shellcheck' was not found`). Current
+`projectbluefin/actions` pins (such as `23cbbfe2854016228ed2e65731764ab8f3be228e`)
+select `shellcheck=0.9.0-1` on `ubuntu-24.04` and `0.11.0-2` on
+`ubuntu-26.04`. Keep `pr-validation.yml` and the `matchFileNames`-scoped Ubuntu
+major-update rule in `.github/renovate.json` aligned with the pinned factory
+action; verify `validate-pr` still resolves both releases before removing the
+runner pin and Renovate rule.
 
 ## Reusable Workflow Permissions
 
@@ -196,7 +198,10 @@ The self-hosted Renovate runner requires a `RENOVATE_TOKEN` (the approved
 **Classic PAT** with `repo` + `workflow` scopes; creation: `onboarding`). The
 `check-token-health` composite action validates it at the start of the workflow,
 so a missing or expired token fails the workflow **before** running Renovate —
-not midway through.
+not midway through. When `Check for RENOVATE_TOKEN` succeeds (`configured=true`)
+and `Validate RENOVATE_TOKEN` exits `1` without workflow edits, the stored
+`RENOVATE_TOKEN` secret has expired, been revoked, or lacks `repo`/`workflow`
+scopes and must be rotated in GitHub repository settings rather than via a PR.
 
 ## Renovate Abandoned Dependencies
 
