@@ -2,7 +2,7 @@ export IMAGE_NAME := env("IMAGE_NAME", "zimnepiwo")
 export DEFAULT_TAG := env("DEFAULT_TAG", "stable")
 export PODMAN := env("PODMAN", "podman")
 export REPO_ORG := env("GITHUB_REPOSITORY_OWNER", "chicagolug")
-export bib_image := env("BIB_IMAGE", "quay.io/centos-bootc/bootc-image-builder:latest@sha256:0c956023e79895db8bee8f7a973b6db5bae6d98d5f69db194135ca1649e51cd5")
+export bib_image := env("BIB_IMAGE", "quay.io/centos-bootc/bootc-image-builder:latest@sha256:f37d62fbfa007ef8f072610f9c7ddf6a06fa4d7a2991187cd943743b7e3e832e")
 
 alias build-vm := build-qcow2
 alias rebuild-vm := rebuild-qcow2
