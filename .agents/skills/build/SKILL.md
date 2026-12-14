@@ -42,7 +42,7 @@ ARG FEDORA_MAJOR_VERSION="44"
 FROM quay.io/fedora-ostree-desktops/silverblue:44@sha256:<current>
 ```
 
-**Never update digests manually.** Let Renovate open PRs for digest bumps.
+**Never update digests manually** during normal maintenance — let Renovate open PRs for digest bumps. The narrow exception is recovering a broken build when `quay.io/fedora-ostree-desktops/*` prunes an older-than-4-week digest while `RENOVATE_TOKEN` is expired.
 
 To change an image or tag, edit its `FROM` line. To bump the Fedora major
 release, update both the `FEDORA_MAJOR_VERSION` ARG and the base image tag.
