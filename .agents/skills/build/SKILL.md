@@ -38,8 +38,8 @@ FROM ghcr.io/projectbluefin/common:latest@sha256:<current> AS common
 FROM ghcr.io/ublue-os/brew:latest@sha256:<current> AS brew
 
 # Base image
-ARG FEDORA_MAJOR_VERSION="44"
-FROM quay.io/fedora-ostree-desktops/silverblue:44@sha256:<current>
+ARG FEDORA_MAJOR_VERSION="45"
+FROM quay.io/fedora-ostree-desktops/silverblue:45@sha256:<current>
 ```
 
 **Never update digests manually** during normal maintenance — let Renovate open PRs for digest bumps. The narrow exception is recovering a broken build when `quay.io/fedora-ostree-desktops/*` prunes an older-than-4-week digest while `RENOVATE_TOKEN` is expired.
@@ -100,12 +100,12 @@ EOF
 
 ## Base Image
 
-Default: `quay.io/fedora-ostree-desktops/silverblue:44`
+Default: `quay.io/fedora-ostree-desktops/silverblue:45`
 
 The major version is controlled by the `FEDORA_MAJOR_VERSION` ARG and the `FROM` line in `Containerfile`. To bump Fedora releases:
 
-1. Update `FEDORA_MAJOR_VERSION` and the `FROM` line in `Containerfile`
-2. Update the Renovate rule that blocks major updates for the base image
+1. Update `FEDORA_MAJOR_VERSION`, the `FROM` tag, and the pinned `@sha256:...` digest in `Containerfile` (resolve the multi-arch manifest index digest via `skopeo inspect` or Quay's tag/OCI manifest API)
+2. Verify all build-time packages in `build/10-build.sh` exist for the target Fedora release and that `.github/renovate.json` still blocks `matchUpdateTypes: ["major"]` for `quay.io/fedora-ostree-desktops/silverblue`
 3. Test with `just build` — expect `bootc container lint --fatal-warnings` to catch regressions
 
 ## Common Rationalizations

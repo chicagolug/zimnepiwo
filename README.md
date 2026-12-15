@@ -192,7 +192,7 @@ improvements with every future finpilot user.
 Choose your base image in `Containerfile` (the `FROM` line):
 
 ```dockerfile
-FROM quay.io/fedora-ostree-desktops/silverblue:44@sha256:...
+FROM quay.io/fedora-ostree-desktops/silverblue:45@sha256:...
 ```
 
 Finpilot layers on top of Fedora Silverblue, not Bluefin. Bluefin's desktop
@@ -354,7 +354,7 @@ This template follows the **multi-stage build architecture** from @projectbluefi
 
 **Stage 2: Base Image** - Default options:
 
-- `quay.io/fedora-ostree-desktops/silverblue:44` (Fedora-based GNOME desktop, default)
+- `quay.io/fedora-ostree-desktops/silverblue:45` (Fedora-based GNOME desktop, default)
 - `quay.io/centos-bootc/centos-bootc:stream10` (CentOS-based alternative)
 
 ### Benefits of This Architecture
