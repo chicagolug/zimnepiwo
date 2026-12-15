@@ -25,8 +25,8 @@
 #    - @ublue-os/brew - Homebrew integration
 #
 # 2. Base Image Options (edit the FROM line below):
-#    - `quay.io/fedora-ostree-desktops/silverblue:44` (Fedora 44 and GNOME)
-#    - `quay.io/fedora-ostree-desktops/base-main:44` (Fedora 44, no desktop)
+#    - `quay.io/fedora-ostree-desktops/silverblue:45` (Fedora 45 and GNOME)
+#    - `quay.io/fedora-ostree-desktops/base-main:45` (Fedora 45, no desktop)
 #    - `quay.io/centos-bootc/centos-bootc:stream10` (CentOS-based)
 #
 # See: https://docs.projectbluefin.io/contributing/ for architecture diagram
@@ -49,7 +49,7 @@ COPY --from=brew /system_files /oci/brew
 
 # Base Image - GNOME included (Fedora official OSTree desktop)
 # Renovate will keep the digest pin up to date.
-FROM quay.io/fedora-ostree-desktops/silverblue:44@sha256:2be0233d4bea582202071118b7b731eacc74f586a87392675f7193d7630f4543
+FROM quay.io/fedora-ostree-desktops/silverblue:45@sha256:cf70bece605497289a7e3941c52e7b9339275ac0052fcd483f3769afcbda9c0c
 
 # Image identity - these define how bootc, fastfetch, and the ublue ecosystem
 # recognize your image. Change these to match your project name.
@@ -57,7 +57,7 @@ ARG IMAGE_NAME="zimnepiwo"
 ARG IMAGE_VENDOR="chicagolug"
 ARG UBLUE_IMAGE_TAG="stable"
 ARG BASE_IMAGE_NAME="silverblue"
-ARG FEDORA_MAJOR_VERSION="44"
+ARG FEDORA_MAJOR_VERSION="45"
 ARG VERSION=""
 
 ### MODIFICATIONS
