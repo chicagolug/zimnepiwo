@@ -90,7 +90,8 @@ description: >-
 | Symptom                       | Cause                                              | Solution                                                                   |
 | ----------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------- |
 | Renovate not creating PRs     | `RENOVATE_TOKEN` missing, expired, or wrong scopes | Verify token is Classic PAT with `repo` + `workflow`, regenerate if needed |
-| Renovate PRs fail CI          | Renovate branch is out of date with `main`         | Rebase Renovate branch, or close and let Renovate recreate                 |
+| Renovate PR stuck `BEHIND` (`auto-merge` waiting) | `main` enforces `strict: true` and a sibling PR merged after Renovate's 6h run | Update `BEHIND` PRs sequentially via `gh pr update-branch <N> --rebase \|\| gh pr update-branch <N>` (auto-merge PRs first); never push custom commits to `renovate/*` |
+| Renovate PRs fail CI          | Renovate branch is out of date with `main`         | Update sequentially via `gh pr update-branch <N> --rebase`, or close and let Renovate recreate |
 | Renovate updates wrong files  | Misconfigured `renovate.json`                      | Run `renovate-config-validator .github/renovate.json`, fix regex patterns  |
 | Renovate creates too many PRs | Broad match in `renovate.json`                     | Scope `matchPackageNames` or `matchPaths` more narrowly                    |
 | Renovate workflow times out   | Large number of repositories or heavy load         | Check Renovate logs, increase timeout, or run manually                     |
