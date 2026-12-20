@@ -154,9 +154,17 @@ Renovate owns its branches: `recreateWhen: always` and
 `rebaseWhen: behind-base-branch` mean a hand-pushed commit is discarded on the
 next run. **Never commit to `renovate/*`.**
 
+Because `.github/workflows/renovate.yml` is self-hosted on a 6-hour schedule
+and `main` branch protection enables `strict: true` ("Require branches to be up
+to date before merging"), merging one Renovate PR leaves sibling open PRs
+`BEHIND`. Checking Dependency Dashboard boxes or commenting `@renovate rebase`
+waits up to 6 hours, and a batch Renovate run rebases all PRs at once so the
+first merge makes the rest `BEHIND` again.
+
 | Symptom | Action |
 | --- | --- |
-| Stale branch, rebase needed | Check the Dependency Dashboard box, or comment `@renovate rebase` |
+| Stale/`BEHIND` branch, rebase needed | Sync sequentially with `gh pr update-branch <N> --rebase \|\| gh pr update-branch <N>`: update `autoMergeRequest`-enabled PRs one at a time (wait for CI + auto-merge before updating the next), then update remaining non-automerge PRs so they sit `CLEAN` for human review |
+| Batch-rebase via Renovate | Check the Dependency Dashboard box or run `gh workflow run renovate.yml` only when regenerating branches intentionally (note sibling PRs will go `BEHIND` again after the first merge) |
 | Failing check caused by the bump | Diagnose, then fix the root cause in a separate `clanker/` branch |
 | Bump needs a config change to land | Edit `.github/renovate.json` in a `clanker/` branch; **never widen automerge beyond `digest`/`pin`/`pinDigest`** |
 | Any pull toward `stable` or the promotion PR | Refuse — promotion is a human merge after testing `:stable-testing` |
@@ -168,6 +176,7 @@ next run. **Never commit to `renovate/*`.**
 | "It's a trivial fix, the label doesn't matter." | The label *is* the human's decision to pay for the work. Skipping it makes the queue meaningless and drafts PRs nobody asked for. |
 | "The checkbox said they want agent help, so I can start." | Consent without scope means the issue is still unscoped. Both gates, always. |
 | "I'll push the fix straight onto the renovate branch." | `recreateWhen: always` deletes it. Your work vanishes and the dashboard reopens the PR unchanged. |
+| "Rebase all `BEHIND` PRs at once to save time." | `main` enforces `strict: true`, so merging the first PR immediately makes the rest `BEHIND` again. Update sequentially, auto-merge PRs first. |
 | "Two subagents in one checkout will be faster." | Interleaved writes and `git add -A` produce cross-contaminated commits. One writer per worktree. |
 | "I'll update the skill in a follow-up PR." | The learning is gone by then. Same PR, or do not claim the work is done. |
 | "The reviewer said it looks fine." | A reviewer that did not run anything is a second opinion, not evidence. |

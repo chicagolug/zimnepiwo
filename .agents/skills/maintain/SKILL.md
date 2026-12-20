@@ -49,6 +49,8 @@ Renovate automatically opens PRs for:
 
 Digest-only PRs are safe to automerge (configured in `renovate.json`). If auto-merge is enabled and CI passes, they merge automatically.
 
+Because `main` branch protection requires branches to be up to date (`strict: true`), merging one Renovate PR leaves sibling open PRs `BEHIND` until the next 6-hour `renovate.yml` run. Update queued PRs **sequentially** (`gh pr update-branch <N> --rebase || gh pr update-branch <N>`), waiting for each auto-merge PR to land before updating the next, rather than rebasing all PRs at once or pushing commits to `renovate/*`.
+
 For PRs with non-digest changes (e.g., major version bumps), review manually before merging.
 
 ## Update README Raptor Section
