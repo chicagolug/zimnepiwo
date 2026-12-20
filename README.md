@@ -231,7 +231,7 @@ The template uses a two-branch release model:
 | `main`   | `:stable-testing` (+ `:testing`) | Testers and release candidates |
 | `stable` | `:stable`                        | Production systems             |
 
-When `stable` differs from `main`, the [`promote-main-to-stable`](.github/workflows/promote-main-to-stable.yml) workflow opens a squash promotion PR automatically, enables auto-merge, and runs a release gate that verifies image signatures on `:testing`. Direct pushes to `stable` are not part of the workflow; hotfixes made there are merged back into `main` by [`sync-stable-to-main`](.github/workflows/sync-stable-to-main.yml).
+When `stable` differs from `main`, the [`promote-main-to-stable`](.github/workflows/promote-main-to-stable.yml) workflow opens a squash promotion PR automatically and runs a release gate that verifies image signatures on `:testing`. Direct pushes to `stable` are not part of the workflow; hotfixes land on `main` and are promoted to `stable`.
 
 For the automated promotion PR to open, your repository needs:
 
