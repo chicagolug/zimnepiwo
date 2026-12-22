@@ -35,7 +35,6 @@ description: >-
 | ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------- |
 | `build-image.yml`             | push main + stable, manual                           | Publish `:stable-testing` (main) or `:stable` (stable)        |
 | `promote-main-to-stable.yml`  | push main, manual                                    | Squash promotion PR `main` → `stable` via factory reusable    |
-| `sync-stable-to-main.yml`     | push stable                                          | Merge direct `stable` hotfixes back to `main` (usually no-op) |
 | `pr-validation.yml`           | PR → main + stable, merge_group                       | shellcheck + hadolint + pre-commit via `validate-pr`          |
 | `renovate.yml`                | schedule 6h, push renovate config                    | Self-hosted Renovate runner                                   |
 | `clean.yml`                   | schedule weekly                                      | Delete GHCR images older than 90 days                         |
@@ -49,9 +48,14 @@ description: >-
 - `main` is the testing branch and publishes `:stable-testing` (plus bare
   `:testing`, which the promotion release gate resolves).
 - `stable` is the production branch and publishes `:stable`.
-- Promotion uses `reusable-promote-squash.yml` and `reusable-sync-branches.yml`
-  from `projectbluefin/actions` — the factory contract. pull[bot] /
-  `.github/pull.yml` was rejected (issues #235/#237); do not add it.
+- Promotion uses `reusable-promote-squash.yml` from `projectbluefin/actions` —
+  the factory contract. Do not re-add `sync-stable-to-main.yml`
+  (`reusable-sync-branches.yml`): it targets the opposite topology (`main` →
+  `testing`) and fails closed whenever `main` advances ahead of `stable` after a
+  squash promotion (see `projectbluefin/actions#543`,
+  `projectbluefin/finpilot#682`). Hotfixes land on `main` and are promoted to
+  `stable`. pull[bot] / `.github/pull.yml` was rejected (issues #235/#237); do
+  not add it.
 - The `Determine image tag` step sets `TAG_STREAM=testing` off the production
   branch; `Finalize branch tags` renames `testing*` tags to `stable-testing-*`
   so they never collide with production `stable-daily*` aliases.

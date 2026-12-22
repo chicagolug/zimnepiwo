@@ -63,8 +63,7 @@ jobs:
       # method, and GitHub CLI refuses that without a TTY ("--merge, --rebase,
       # or --squash required when not running interactively"). In addition, a
       # merge performed as github-actions creates no downstream push workflow
-      # runs (build-image.yml on stable and sync-stable-to-main.yml). Merging
-      # by hand in the UI fires both.
+      # runs (build-image.yml on stable). Merging by hand in the UI fires it.
       enqueue_promotion: false
       request_reviewer: false
     secrets: inherit

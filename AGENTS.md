@@ -18,8 +18,8 @@ links lives in `.agents/skills/README.md`.
 - Promotion is `main` → `stable` via squash PRs opened by
   `.github/workflows/promote-main-to-stable.yml`, a thin caller of the factory
   reusable `projectbluefin/actions/.github/workflows/reusable-promote-squash.yml`.
-  `sync-stable-to-main.yml` (`reusable-sync-branches.yml`) merges any direct
-  `stable` hotfixes back into `main`.
+  Hotfixes land on `main` and are promoted to `stable` (do not re-add
+  `sync-stable-to-main.yml`; see `projectbluefin/finpilot#682`).
 - Decision record: the factory reusable workflow was chosen over the external
   pull[bot] app (issues #235/#237). Do not add `.github/pull.yml`.
 - Never commit directly to `stable`; it receives only promotion PRs.
