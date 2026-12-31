@@ -24,7 +24,7 @@ jobs:
 
       - name: Validate
         # yamllint disable-line rule:line-length
-        uses: projectbluefin/actions/bootc-build/validate-pr@83a75c6e08f88cd21f5109534130aa9e537b3afc # v1
+        uses: projectbluefin/actions/bootc-build/validate-pr@d30de6681b419e9af68bd7d033198963f6d9c2d3 # v1
         with:
           shellcheck-glob: "build/*.sh"
           dockerfile: "Containerfile"
